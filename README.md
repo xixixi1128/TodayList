@@ -4,7 +4,7 @@
 
 **TodayList is a free, open-source, local-first daily task manager for Windows 10/11.** It keeps today's work, deadlines, one-click completion and desktop reminders in a tiny 420×640 window. No account, no cloud, no telemetry — your data never leaves your PC.
 
-[下载 Windows x64 安装包](https://github.com/) · [查看源码与构建方式](#从源码构建) · [常见问题](#常见问题faq) · [GitHub 仓库](https://github.com/)
+[⭐ Star 本项目](https://github.com/xixixi1128/TodayList) · [查看源码与构建方式](#从源码构建) · [常见问题](#常见问题faq) · [报告问题](https://github.com/xixixi1128/TodayList/issues)
 
 > 项目状态：稳定可用 · 版本 1.0.0 · 许可证 MIT · 适用系统 Windows 10 / 11（x64）
 
@@ -102,7 +102,7 @@
 需要 Windows x64、Node.js 22 与 npm。首次构建需要联网下载 Electron 与打包工具。
 
 ```bash
-git clone https://github.com/<你的用户名>/TodayList.git
+git clone https://github.com/xixixi1128/TodayList.git
 cd TodayList
 npm install
 npm start          # 开发模式运行
