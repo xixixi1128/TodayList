@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;">
+  <title>今日清单</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="titlebar">
+        <div class="brand"><span class="brand-mark">✓</span> 今日清单</div>
+        <div class="toolbar">
+          <button id="btnPin" class="icon-btn" title="窗口置顶">置顶</button>
+          <button id="btnHistory" class="icon-btn" title="查看历史">历史</button>
+          <button id="btnSettings" class="icon-btn" title="设置">设置</button>
+        </div>
+      </div>
+
+      <div class="date-line">
+        <span id="dateText"></span>
+        <span id="statsText"></span>
+      </div>
+      <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+
+      <div class="composer">
+        <input id="titleInput" type="text" maxlength="120" placeholder="输入任务，按回车添加" autocomplete="off">
+        <div class="composer-row">
+          <input id="deadlineInput" type="datetime-local" step="60" title="截止时间（可选，不设置则为全天任务）">
+          <label class="important-toggle"><input type="checkbox" id="importantInput"> 重要</label>
+          <button id="addBtn" class="primary-btn">添加</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="overdueBanner" class="overdue-banner hidden"></div>
+
+    <main id="pendingList" class="task-list"></main>
+
+    <section class="completed-section">
+      <button id="completedToggle" class="completed-toggle">
+        <span id="completedLabel">已完成 (0)</span>
+        <span id="completedArrow">▸</span>
+      </button>
+      <div id="completedList" class="task-list hidden"></div>
+    </section>
+
+    <footer class="footer">右键任务可编辑 / 删除 / 设为重要</footer>
+  </div>
+
+  <div id="overlay" class="overlay hidden">
+    <div id="dialog" class="dialog"></div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

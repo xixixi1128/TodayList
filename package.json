@@ -1,0 +1,62 @@
+{
+  "name": "today-list",
+  "version": "1.0.0",
+  "description": "今日清单 - 本地优先的每日工作任务管理桌面应用",
+  "main": "main.js",
+  "author": "TodayList",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win",
+    "pack": "electron-builder --win --dir"
+  },
+  "devDependencies": {
+    "electron": "35.0.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.todaylist.desktop",
+    "productName": "今日清单",
+    "copyright": "Copyright © 2026 今日清单",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build/icon.png",
+        "to": "icon.png"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "今日清单安装包-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "今日清单",
+      "installerLanguages": ["zh_CN"],
+      "language": "2052",
+      "deleteAppDataOnUninstall": false
+    },
+    "compression": "maximum",
+    "removePackageScripts": true
+  }
+}

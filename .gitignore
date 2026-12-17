@@ -1,0 +1,19 @@
+# 依赖与构建产物（体积大，不适合提交到源码仓库）
+node_modules/
+dist/
+today-list/
+
+# 运行时数据（位于用户目录，不在项目内）
+*.log
+
+# 系统与编辑器临时文件
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 测试截图等临时文件
+screen-*.png
+window-*.png
+final-check*.png
+installer-*.png
